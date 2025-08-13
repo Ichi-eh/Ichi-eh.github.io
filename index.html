@@ -1,0 +1,38 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Effect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+        }
+        #text-output {
+            font-size: 20px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="text-output"></div>
+    <script>
+        const text = "Guys! Balita ko umuulan daw sa Kalamansig.";
+        const outputElement = document.getElementById('text-output');
+        let index = 0;
+
+        function typeWriter() {
+            if (index < text.length) {
+                outputElement.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeWriter, 80); // Delay of 90 milliseconds
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            typeWriter();
+        });
+    </script>
+</body>
+</html>
